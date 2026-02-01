@@ -1,0 +1,52 @@
+# Минимальный TODO лист
+
+tasks = []
+task_id = 1
+
+while True:
+    print(f"\n{'='*30}")
+    print(f"📝 ЗАДАЧИ: {len(tasks)}")
+    print('='*30)
+    
+    if not tasks:
+        print("(пусто)")
+    else:
+        for i, task in enumerate(tasks, 1):
+            status = '✅' if task['done'] else '⬜'
+            print(f"{i}. {status} {task['text']}")
+    
+    print(f"\n1. Добавить")
+    print("2. Выполнить")
+    print("3. Удалить")
+    print("0. Выход")
+    
+    cmd = input("> ")
+    
+    if cmd == '0':
+        print("Пока! 👋")
+        break
+    
+    elif cmd == '1':
+        text = input("Новая задача: ")
+        if text:
+            tasks.append({'id': task_id, 'text': text, 'done': False})
+            task_id += 1
+            print(f"✓ Добавлено: {text}")
+    
+    elif cmd == '2' and tasks:
+        try:
+            num = int(input("Номер задачи: ")) - 1
+            if 0 <= num < len(tasks):
+                tasks[num]['done'] = True
+                print(f"✓ Выполнено: {tasks[num]['text']}")
+        except:
+            print("Ошибка!")
+    
+    elif cmd == '3' and tasks:
+        try:
+            num = int(input("Номер для удаления: ")) - 1
+            if 0 <= num < len(tasks):
+                removed = tasks.pop(num)
+                print(f"✗ Удалено: {removed['text']}")
+        except:
+            print("Ошибка!")
